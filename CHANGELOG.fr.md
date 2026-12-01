@@ -1,0 +1,48 @@
+<!-- phil-dev source-sha256=2082199a0dd057e9e75c77b2f09e518fd56d4204116866cbe8bfd39ac6cbfeb4 -->
+# Journal des modifications
+
+[English](CHANGELOG.md)
+
+Tous les changements notables de `phil/contact` sont consignés dans ce fichier.
+
+Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.1.1-alpha.
+
+### Corrigé
+
+- La majuscule de ce que `PersonName::sortKey()` garde d'une particule suit les règles de la langue du nom, par
+  `symfony/string`, désormais requis : `İbn Sina, Ali` pour un nom turc plutôt que `Ibn Sina, Ali`, `IJ` en néerlandais.
+
+### Sécurité
+
+- Exige `phil/instant-messenger` 0.1.1-alpha, qui n'accepte plus les versions vulnérables de ses propres dépendances ;
+  les versions antérieures ne sont plus acceptées.
+- Exige `phil/phone` 0.1.2-alpha, qui n'écrit plus le numéro saisi dans les messages de ses exceptions ; les versions
+  antérieures ne sont plus acceptées.
+- Exige `phil/url` 0.1.2-alpha, qui lit un chemin comme l'ouvre un navigateur, pour que `..` et ses encodages ne passent
+  plus un préfixe permis ; les versions antérieures ne sont plus acceptées.
+
+## 0.1.0-alpha - 2026-11-12
+
+### Ajouté
+
+- `ContactCard`, `Email`, `PhoneLine`, `PhoneRole` ; `VCard`, `SchemaOrg`, `ContactCardArray` ; `ContactException`,
+  `InvalidContact` et `UnreadableContact`. `Email::of()` garde toute la partie locale quand mettre le domaine en
+  minuscules change sa longueur en octets (`ada@İnfo.com`). `VCard` échappe un retour de chariot seul dans une valeur
+  texte, si bien qu'une valeur ne peut pas commencer une nouvelle propriété vCard.
+- `PersonName`, le nom d'une personne en ses parties — prénom, autres prénoms, particule, nom de famille, second nom de
+  famille, titre de civilité, génération, titre professionnel, culture et ordre —, avec `display()`, `formal()`,
+  `sortKey()` et `sortFamily()` ; `NameOrder` ; `NameConvention` et `NameConventions`, l'ordre et la clé de tri des noms
+  de chaque culture, testés sur de vrais noms. Le `structuredName` de `ContactCard`, qui donne son nom à la fiche quand
+  elle n'en a pas ; `N` dans `VCard`, avec `LANGUAGE`, `SORT-AS` et les composants de la RFC 9554 ; les parties du nom
+  dans `SchemaOrg` ; la clé `structuredName` dans `ContactCardArray`, absente des fiches stockées sans elle.
+- `JSContactCard`, `JSContactWriter`, `JSContactReader`, `JSContactNotice` et `UnreadableJSContact` : JSContact 1.0 (RFC
+  9553) écrit et lu, les adresses postales comme valeurs de `phil/address`, les propriétés que la bibliothèque n'associe
+  pas gardées et récrites, un avis pour ce qui est lu mais non gardé ; le lecteur strict et borné en octets, en
+  profondeur et en entrées, avec une cible de fuzzing.
+- La documentation dans `doc/`, un fichier par sujet, indexée par le README ; `doc/storage.md` dit comment chiffrer une
+  fiche stockée avec `#[Encrypted]` et y chercher avec `#[BlindIndexed]` du composant KeyManagement de Symfony.
+- `CONTRIBUTING.md`, `SECURITY.md` et `CODE_OF_CONDUCT.md`.
