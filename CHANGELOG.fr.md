@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2082199a0dd057e9e75c77b2f09e518fd56d4204116866cbe8bfd39ac6cbfeb4 -->
+<!-- phil-dev source-sha256=798b5ad26cb4520e3fdd8714f778d612b043bc8a0b0c981a2343a7c1f251f439 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -9,7 +9,30 @@ Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachang
 
 ## Non publié
 
-La prochaine version est la 0.1.1-alpha.
+La prochaine version est la 0.1.2-alpha.
+
+### Modifié
+
+- Exige `phil/url` 0.1.6-alpha, publiée en même temps que cette version ; les versions antérieures ne sont plus
+  acceptées.
+
+### Sécurité
+
+- `InvalidContact::email()` ne copie plus l'entrée dans son message, qui peut aboutir dans un journal : une adresse
+  courriel mal tapée est le plus souvent la vraie. Le message dit `The text is not an email address.`, et la nouvelle
+  propriété `$input` garde les 100 premiers caractères de l'entrée, pour un formulaire qui la remontre à la personne
+  qui l'a tapée. Les autres refus gardent leur message, et leur `$input` est vide.
+- `Email::of()` vérifie une adresse par `phil/email-address` plutôt que par le `FILTER_VALIDATE_EMAIL` de PHP sur la
+  forme ASCII que donnait `idn_to_ascii()`, comme dans les autres paquets PHIL : le domaine est vérifié par IDNA avec
+  les règles STD3 et les contrôles bidi et de liants, et un domaine de premier niveau d'une seule lettre ou fait de
+  chiffres seulement est refusé. Une partie entre guillemets avant le @ reste acceptée, car une carte peut en porter
+  une. Exige `phil/email-address` 0.1.
+- Exige `phil/address` 0.1.1-alpha, dont `DataImporter` n'efface plus les fichiers vers lesquels pointe un lien
+  symbolique ; les versions antérieures ne sont plus acceptées.
+- Exige `phil/instant-messenger` 0.1.2-alpha, qui ne copie plus un identifiant refusé dans ses messages ; les versions
+  antérieures ne sont plus acceptées.
+
+## 0.1.1-alpha - 2026-12-01
 
 ### Corrigé
 

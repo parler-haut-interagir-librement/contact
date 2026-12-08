@@ -6,6 +6,27 @@ All notable changes to `phil/contact` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-08
+
+### Changed
+
+- Requires `phil/url` 0.1.6-alpha, released beside this version; earlier versions are no longer accepted.
+
+### Security
+
+- `InvalidContact::email()` no longer copies the input into its message, which may reach a log: an email address
+  mistyped is most often the real one. The message says `The text is not an email address.`, and the new property
+  `$input` keeps the first 100 characters of the input, for a form that shows it back to the person who typed it.
+  The other refusals keep their message, and their `$input` is empty.
+- `Email::of()` checks an address by `phil/email-address` instead of PHP's `FILTER_VALIDATE_EMAIL` on the ASCII form
+  `idn_to_ascii()` gave, as in the other PHIL packages: the domain is checked by IDNA with the STD3 rules and the bidi
+  and joiner checks, and a top-level label that is a single letter or only digits is refused. A quoted part before the
+  @ is still accepted, as a card may carry one. Requires `phil/email-address` 0.1.
+- Requires `phil/address` 0.1.1-alpha, whose `DataImporter` no longer deletes the files a symbolic link points to;
+  earlier versions are no longer accepted.
+- Requires `phil/instant-messenger` 0.1.2-alpha, which no longer copies a refused handle into its messages; earlier
+  versions are no longer accepted.
+
 ## 0.1.1-alpha - 2026-12-01
 
 ### Fixed
