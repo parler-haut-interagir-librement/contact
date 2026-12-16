@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=798b5ad26cb4520e3fdd8714f778d612b043bc8a0b0c981a2343a7c1f251f439 -->
+<!-- phil-dev source-sha256=6bd6e0a08cbcd2b793e530531cf6a4af32922652786b819a26a9d55a9612c783 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,18 @@ Tous les changements notables de `phil/contact` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-16
 
-La prochaine version est la 0.1.2-alpha.
+### Modifié
+
+- Exige `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `phil/email-address` 0.1.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Modifié
 
